@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>kaव्य — rishiculous · A résumé you can play</title>
+  <meta name="description" content="kaव्य (Kavya Rishi), backend software engineer: Go, distributed systems, WebRTC signaling, Kafka and Raft. Play the résumé as a 2D platformer, or read it below.">
+  <meta name="theme-color" content="#05070D">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#resume">Skip to the résumé</a>
+
+  <header class="topbar">
+    <a class="brand" href="#play" aria-label="rishiculous: back to the game">
+      <span class="brand-mark" aria-hidden="true"></span><span class="brand-text">rishi<span>culous</span></span>
+    </a>
+    <nav class="topnav" aria-label="Page">
+      <a href="#resume" class="topnav-link">Résumé</a>
+      <button type="button" class="topnav-link js-only" data-sound-toggle aria-pressed="true"><span data-sound-label>Sound: on</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================== GAME -->
+    <section class="game" id="play" data-game aria-label="Playable résumé">
+      <div class="stage" data-stage>
+        <div class="frame" data-frame tabindex="-1">
+          <canvas data-canvas role="img" aria-label="Pixel-art platformer: the character runs through zones for each résumé section. Everything in the game is also in the written résumé below."></canvas>
+        </div>
+
+        <noscript>
+          <div class="noscript">
+            <p><strong>This résumé is also a platformer.</strong> Enable JavaScript to play it, or read the full résumé below.</p>
+          </div>
+        </noscript>
+
+        <!-- Title -->
+        <div class="screen screen--title" data-screen="title" hidden>
+          <div class="panel panel--title">
+            <p class="kicker">A résumé you can play</p>
+            <p class="title-name">ka<span lang="hi">व्य</span></p>
+            <p class="title-role">Backend Software Engineer · Go · Distributed Systems</p>
+            <div class="actions">
+              <button type="button" class="btn btn--primary" data-do="start" data-autofocus>▶ Start</button>
+              <button type="button" class="btn" data-do="showResume">Read the résumé instead</button>
+            </div>
+            <dl class="controls controls--keys">
+              <div><dt>Move</dt><dd><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd></dd></div>
+              <div><dt>Jump</dt><dd><kbd>Space</kbd> or <kbd>W</kbd></dd></div>
+              <div><dt>Read</dt><dd><kbd>E</kbd> at a terminal</dd></div>
+              <div><dt>Pause</dt><dd><kbd>Esc</kbd></dd></div>
+            </dl>
+            <p class="controls controls--touch">Use the on-screen buttons: ◀ ▶ to move, JUMP to jump, READ at terminals.</p>
+          </div>
+        </div>
+
+        <!-- Pause -->
+        <div class="screen" data-screen="pause" hidden>
+          <div class="panel">
+            <p class="kicker">Paused</p>
+            <h2 class="panel-title">Taking a break</h2>
+            <div class="actions actions--stack">
+              <button type="button" class="btn btn--primary" data-do="resume" data-autofocus>Resume</button>
+              <button type="button" class="btn" data-do="restart">Restart level</button>
+              <button type="button" class="btn" data-do="toggleSound"><span data-sound-label>Sound: on</span></button>
+              <button type="button" class="btn" data-do="showResume">Read the résumé</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- End -->
+        <div class="screen" data-screen="end" hidden>
+          <div class="panel panel--end">
+            <p class="kicker">Deployed to production</p>
+            <h2 class="panel-title">Thanks for playing!</h2>
+            <dl class="stats">
+              <div><dt>Time</dt><dd data-end="time">—</dd></div>
+              <div><dt>Commits</dt><dd data-end="commits">—</dd></div>
+              <div><dt>Bugs fixed</dt><dd data-end="bugs">—</dd></div>
+              <div><dt>Incidents</dt><dd data-end="incidents">—</dd></div>
+              <div><dt>Skills</dt><dd data-end="skills">—</dd></div>
+              <div><dt>Trophies</dt><dd data-end="trophies">—</dd></div>
+              <div><dt>Saved at Amazon</dt><dd data-end="money">—</dd></div>
+            </dl>
+            <p class="end-contact">Let's talk:
+              <a href="mailto:rishikavya19@gmail.com">rishikavya19@gmail.com</a> ·
+              <a href="https://github.com/rishirishhh" target="_blank" rel="noopener">GitHub</a> ·
+              <a href="https://www.linkedin.com/in/kavya-rishi-5a0998202" target="_blank" rel="noopener">LinkedIn</a>
+            </p>
+            <div class="actions">
+              <button type="button" class="btn btn--primary" data-do="playAgain" data-autofocus>Play again</button>
+              <button type="button" class="btn" data-do="showResume">Read the résumé</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terminal dialog -->
+        <div class="dialog-backdrop" data-dialog hidden role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+          <div class="dialog">
+            <p class="kicker" data-dialog-kicker></p>
+            <h2 class="dialog-title" id="dlg-title" data-dialog-title></h2>
+            <div class="dialog-body" data-dialog-body></div>
+            <button type="button" class="btn btn--primary dialog-close" data-do="close">Close <kbd>E</kbd></button>
+          </div>
+        </div>
+
+        <div class="toasts" data-toasts aria-live="polite"></div>
+      </div>
+
+      <div class="touch" data-touch aria-hidden="true">
+        <div class="touch-group">
+          <button type="button" class="touch-btn" data-action="left">◀</button>
+          <button type="button" class="touch-btn" data-action="right">▶</button>
+        </div>
+        <div class="touch-group">
+          <button type="button" class="touch-btn touch-btn--small" data-action="interact">READ</button>
+          <button type="button" class="touch-btn touch-btn--jump" data-action="jump">JUMP</button>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#resume">Prefer reading? The full résumé is below ↓</a>
+    </section>
+
+    <!-- ======================================================== RÉSUMÉ -->
+    <section class="resume" id="resume" aria-labelledby="resume-name">
+      <header class="resume-head">
+        <h1 class="resume-name" id="resume-name">ka<span lang="hi">व्य</span> <span class="resume-legal">(Kavya Rishi)</span></h1>
+        <p class="resume-title">Backend Software Engineer · Go (Golang) · Distributed Systems</p>
+        <ul class="resume-contact">
+          <li><a href="mailto:rishikavya19@gmail.com">rishikavya19@gmail.com</a></li>
+          <li><a href="https://github.com/rishirishhh" rel="noopener">github.com/rishirishhh</a></li>
+          <li><a href="https://www.linkedin.com/in/kavya-rishi-5a0998202" rel="noopener">linkedin.com/in/kavya-rishi-5a0998202</a></li>
+        </ul>
+      </header>
+
+      <section class="resume-section" aria-labelledby="r-exp">
+        <h2 id="r-exp">Experience</h2>
+
+        <article class="role">
+          <header class="role-head">
+            <h3>Software Engineer <span>· AESL</span></h3>
+            <p class="role-meta">Noida, India · Dec 2024 — Present</p>
+          </header>
+          <ul>
+            <li>Built REST APIs in Go with MongoDB and Redis for content management workflows serving 10,000+ daily active learners.</li>
+            <li>Reduced average API latency by 55% through caching and background jobs; implemented JWT authentication, RBAC, audit trails, and rate limiting.</li>
+            <li>Developed media delivery services using Amazon S3 and signed URLs to manage 25,000+ educational assets, including videos, PDFs, and assessments.</li>
+            <li>Containerized services with Docker and monitored them with Prometheus to improve deployment reliability and operational visibility.</li>
+            <li>Architected Go and WebSocket signaling services for Crystal, a WebRTC mentoring platform handling 500+ live sessions daily (~30K mentoring minutes/day), using Redis pub/sub for cross-node room coordination and presence tracking, with p99 signaling latency of ~120 ms at peak evening load.</li>
+            <li>Built a Kafka event pipeline for session lifecycle and quality telemetry (~250K events/day), decoupling signaling from analytics, recording triggers, and notifications through idempotent consumers with at-least-once delivery.</li>
+            <li>Implemented Redis-backed session resume and rate limiting, improving reconnect success after network drops from 71% to 93%.</li>
+            <li>Exported jitter, packet loss, and RTT telemetry to Prometheus, identifying where TURN fallback was needed and reducing unintended session drops from 6% to 2.5%.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <header class="role-head">
+            <h3>Software Development Engineer Intern <span>· Amazon</span></h3>
+            <p class="role-meta">Hyderabad, India · May 2023 — Jul 2023</p>
+          </header>
+          <ul>
+            <li>Developed a report generation system for the Manifesting Service to support charge eligibility determination and carrier billing.</li>
+            <li>Improved charge eligibility and carrier billing processes, achieving $350,000 in monthly savings.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="resume-section" aria-labelledby="r-proj">
+        <h2 id="r-proj">Projects</h2>
+        <article class="role">
+          <header class="role-head">
+            <h3>EmberDB <span>· Distributed Key-Value Store</span></h3>
+            <p class="role-meta">Go · HashiCorp Raft · bbolt · Docker · <a href="https://github.com/rishirishhh/emberDB" rel="noopener">github.com/rishirishhh/emberDB</a></p>
+          </header>
+          <ul>
+            <li>Built a distributed key-value store using Raft consensus for leader election, log replication, and quorum-based reads and writes; a three-node cluster tolerates one node failure.</li>
+            <li>Implemented durable bbolt-backed logs, snapshots, restart recovery, TTL expiration, versioned compare-and-set, atomic conditional transactions, and replicated request deduplication.</li>
+            <li>Exposed authenticated RESP2 and HTTP APIs with bounded requests and connections; built a leader-aware CLI with retries and Docker Compose configuration for three-node deployment.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="resume-section" aria-labelledby="r-skills">
+        <h2 id="r-skills">Technical skills</h2>
+        <dl class="skills">
+          <div><dt>Languages</dt><dd>Go (Golang), TypeScript, JavaScript, Python, Java, SQL</dd></div>
+          <div><dt>Backend &amp; APIs</dt><dd>Gin, Fiber, Node.js, Flask, REST APIs, gRPC, WebSockets, WebRTC signaling</dd></div>
+          <div><dt>Databases &amp; Messaging</dt><dd>PostgreSQL, MongoDB, Redis, Apache Kafka</dd></div>
+          <div><dt>Cloud &amp; DevOps</dt><dd>Google Cloud Platform (GCP), AWS S3, Docker, Kubernetes, Linux, Git, CI/CD</dd></div>
+          <div><dt>Observability &amp; Performance</dt><dd>Prometheus, Grafana, pprof, Load Testing</dd></div>
+        </dl>
+      </section>
+
+      <section class="resume-section" aria-labelledby="r-edu">
+        <h2 id="r-edu">Education</h2>
+        <article class="role">
+          <header class="role-head">
+            <h3>Punjab Engineering College <span>· Chandigarh</span></h3>
+            <p class="role-meta">B.Tech, Computer Science &amp; Engineering · Dec 2020 — May 2024</p>
+          </header>
+        </article>
+      </section>
+
+      <section class="resume-section" aria-labelledby="r-ach">
+        <h2 id="r-ach">Achievements</h2>
+        <ul class="plain">
+          <li><strong>Amazon HackOn:</strong> Top 10 among 4,000 teams; demonstrated the Augine prototype at Amazon Hyderabad.</li>
+          <li><strong>PECFEST Cybersecurity CTF 2021:</strong> Second place.</li>
+          <li><strong>International CanSat Competition 2022:</strong> World rank 11 in the remote demonstration category.</li>
+        </ul>
+      </section>
+
+      <p class="back-to-game js-only"><a href="#play">↑ Back to the game</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 ka<span lang="hi">व्य</span> · rishiculous · Hand-made with HTML, CSS &amp; vanilla JavaScript. No frameworks, no image files.</p>
+  </footer>
+</body>
+</html>
